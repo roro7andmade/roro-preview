@@ -196,15 +196,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(min-width:768px){#readyGrid{gap:16px}#readyGrid>.card{flex:0 0 calc((100% - 32px)/3)}}
 @media(min-width:1100px){#readyGrid{gap:18px}#readyGrid>.card{flex:0 0 calc((100% - 54px)/4)}}
 .chips{contain:inline-size;overflow-y:hidden;max-width:100%}
-html{overflow-x:hidden}
+html{overflow-x:hidden;overflow-x:clip}
 
-/* category chips inside the catalogue */
-#catalog .chips{padding:2px 0 14px;margin:0}
+/* category chips: sticky inside the catalogue only */
+.chips-wrap{position:sticky;top:var(--hdr,60px);z-index:40;background:rgba(255,250,241,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:box-shadow .18s ease,border-color .18s ease}
+.chips-wrap.stuck{border-bottom-color:var(--line);box-shadow:0 8px 16px -14px rgba(13,43,34,.6)}
+#catalog .chips{padding:6px 0 8px;margin:0}
 #catalog{scroll-margin-top:72px}
 .more-wrap{display:flex;justify-content:center;margin:20px 0 6px}
 .more{border:1px solid var(--green);background:#fff;color:var(--green);border-radius:99px;padding:11px 24px;font-size:14px;font-weight:600;box-shadow:var(--shadow)}
 .more:active{transform:scale(.98)}
-@media(min-width:768px){#catalog .chips{padding:4px 0 16px}}
+@media(min-width:768px){#catalog .chips{padding:8px 0 10px}}
 .citem-txt{min-width:0;flex:1}
 .qty{display:flex;align-items:center;gap:6px;margin-inline-start:auto}
 .qty button{width:28px;height:28px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:15px;line-height:1;display:grid;place-items:center;color:var(--green)}
@@ -268,7 +270,9 @@ html{overflow-x:hidden}
         <h2 id="catTitle">كل المنتجات</h2>
         <p id="countLine"></p>
       </div>
-      <nav class="chips" id="chips" aria-label="أقسام المنتجات"></nav>
+      <div class="chips-wrap" id="chipsWrap">
+        <nav class="chips" id="chips" aria-label="أقسام المنتجات"></nav>
+      </div>
       <div class="grid" id="grid"></div>
       <div class="more-wrap"><button class="more" id="moreBtn" type="button" hidden>شوف المزيد</button></div>
       <div class="empty" id="empty" hidden>
@@ -519,10 +523,31 @@ const PRODUCTS = PRODUCTS_ALL.filter(function(p){return !p.hidden;});
     var hay = p.name + ' ' + p.desc + ' ' + (p.contents || []).join(' ') + ' ' + (CAT[p.cat] || '');
     return hay.toLowerCase().indexOf(q.toLowerCase()) > -1;
   }
+  /* chips bar pins under the header only while the catalogue is on screen */
+  var topbar = $('#topbar'), chipsWrap = $('#chipsWrap');
+  function syncBar() {
+    var h = topbar ? topbar.offsetHeight : 60;
+    document.documentElement.style.setProperty('--hdr', h + 'px');
+    if (chipsWrap) {
+      var stuck = chipsWrap.getBoundingClientRect().top <= h + 1;
+      if (stuck !== chipsWrap.classList.contains('stuck')) chipsWrap.classList.toggle('stuck', stuck);
+    }
+  }
+  var barTick = false;
+  window.addEventListener('scroll', function () {
+    if (barTick) return;
+    barTick = true;
+    requestAnimationFrame(function () { barTick = false; syncBar(); });
+  }, { passive: true });
+  window.addEventListener('resize', syncBar);
+  window.addEventListener('load', syncBar);
+  syncBar();
+
   function scrollToCatalog() {
     var c = $('#catalog');
     if (!c) return;
-    var y = c.getBoundingClientRect().top + window.scrollY - 72;
+    var h = (topbar ? topbar.offsetHeight : 60) + (chipsWrap ? chipsWrap.offsetHeight : 0);
+    var y = c.getBoundingClientRect().top + window.scrollY - h + 2;
     window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
   }
   function render(reset) {
