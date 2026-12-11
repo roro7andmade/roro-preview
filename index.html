@@ -523,6 +523,7 @@ const PRODUCTS = PRODUCTS_ALL.filter(function(p){return !p.hidden;});
     chips.addEventListener('pointerdown', function (e) {
       if (chips.scrollWidth <= chips.clientWidth + 1) return;
       drag.on = true; drag.moved = false; drag.x = e.clientX; drag.left = chips.scrollLeft;
+      drag.rtl = getComputedStyle(chips).direction === 'rtl';
       try { chips.setPointerCapture(e.pointerId); } catch (err) {}
       chips.style.cursor = 'grabbing';
     });
@@ -530,7 +531,7 @@ const PRODUCTS = PRODUCTS_ALL.filter(function(p){return !p.hidden;});
       if (!drag.on) return;
       var dx = e.clientX - drag.x;
       if (Math.abs(dx) > 6) drag.moved = true;
-      chips.scrollLeft = drag.left - dx;
+      chips.scrollLeft = drag.rtl ? drag.left + dx : drag.left - dx;
     });
     function end() { drag.on = false; chips.style.cursor = ''; }
     chips.addEventListener('pointerup', end);
