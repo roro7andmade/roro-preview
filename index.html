@@ -209,7 +209,6 @@ html{overflow-x:hidden}
 .qty span{min-width:18px;text-align:center;font-size:13.5px;font-weight:700}
 .citem .rm{margin-inline-start:8px}
 
-.vplay{display:none}
 </style>
 <script src="fonts.js"></script>
 </head>
@@ -371,6 +370,34 @@ function scan(r){if(!r)return;fix(r);if(r.querySelectorAll){var a=r.querySelecto
 try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='attributes')fix(m.target);else for(var j=0;j<m.addedNodes.length;j++)scan(m.addedNodes[j]);}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','poster']});}catch(e){}
 document.addEventListener('DOMContentLoaded',function(){scan(document.body);setTimeout(function(){scan(document.body);},300);});
 window.addEventListener('load',function(){scan(document.body);});})();</script>
+<script>(function(){
+var P={"media/9516dd69.mp4":"vid/9516dd69.b64","media/f39c602b.mp4":"vid/f39c602b.b64","media/7c4be3f5.mp4":"vid/7c4be3f5.b64","media/magic-mirror.mp4":"vid/magic-mirror.b64","media/magic-mug.mp4":"vid/magic-mug.b64","media/photo-wall.mp4":"vid/photo-wall.b64"};
+var cache={},q={};
+function dec(b){var s=atob(b),n=s.length,a=new Uint8Array(n);for(var i=0;i<n;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:"video/mp4"});}
+function get(k,cb){
+ if(cache[k]){cb(cache[k]);return;}
+ if(q[k]){q[k].push(cb);return;}
+ q[k]=[cb];
+ fetch(P[k]).then(function(r){return r.text();}).then(function(t){
+   cache[k]=URL.createObjectURL(dec(t.replace(/\s/g,"")));
+   var a=q[k];delete q[k];for(var i=0;i<a.length;i++)a[i](cache[k]);
+ }).catch(function(){delete q[k];});
+}
+var dsc=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,"src");
+function arm(v){
+ var real=null,want=null,busy=0;
+ try{Object.defineProperty(v,"src",{configurable:true,get:function(){return real||want||"";},set:function(x){
+   var k=String(x||"");
+   if(!P[k]){real=k;try{dsc.set.call(v,x);}catch(e){}return;}
+   want=k;
+   var go=function(){if(busy)return;busy=1;get(k,function(u){if(!u)return;try{dsc.set.call(v,u);}catch(e){v.setAttribute("src",u);}if(v.autoplay){var p=v.play();if(p&&p.catch)p.catch(function(){});}});};
+   setTimeout(function(){if(v.autoplay){go();}else{v.addEventListener("pointerdown",go,{once:true});v.addEventListener("play",go,{once:true});}},0);
+ }});}catch(e){}
+}
+var oc=document.createElement.bind(document);
+document.createElement=function(t,o){var e=oc(t,o);if(String(t).toLowerCase()==="video"){arm(e);}return e;};
+})();</script>
+
 <script>
 /* Roro Hand made - بيانات المنتجات */
 const WA_NUMBER = "201146235782";
