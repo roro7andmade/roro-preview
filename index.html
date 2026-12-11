@@ -11,6 +11,8 @@
 <meta property="og:title" content="Roro Hand made | هدايا مخصّصة بالاسم والصورة">
 <meta property="og:description" content="بوكسات جاهزة، محافظ وبراويز ومجات بحفر الاسم. الطلب والتفاصيل على واتساب.">
 <meta property="og:image" content="img/hero.webp">
+<meta property="og:url" content="https://roro7andmade.github.io/">
+<meta property="og:site_name" content="Roro Hand made">
 <meta property="og:locale" content="ar_EG">
 <style>:root{
   --green:#0d2b22; --green2:#123a2d; --ink:#07150f;
@@ -529,7 +531,8 @@ const PRODUCTS = PRODUCTS_ALL.filter(function(p){return !p.hidden;});
     var h = topbar ? topbar.offsetHeight : 60;
     document.documentElement.style.setProperty('--hdr', h + 'px');
     if (chipsWrap) {
-      var stuck = chipsWrap.getBoundingClientRect().top <= h + 1;
+      var r = chipsWrap.getBoundingClientRect();
+      var stuck = r.top <= h + 1 && r.bottom > h + 1;
       if (stuck !== chipsWrap.classList.contains('stuck')) chipsWrap.classList.toggle('stuck', stuck);
     }
   }
