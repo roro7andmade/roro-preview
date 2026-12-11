@@ -132,7 +132,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .foot-brand{font-family:var(--serif);font-size:19px;color:var(--gold-l);margin:0 0 2px}
 .foot p{margin:2px 0}
 .foot-note{color:#8fa197;font-size:11.5px;margin-top:8px!important}
-.foot-wa a{color:var(--gold-l);font-weight:700}
+.social{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.social a{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid rgba(255,255,255,.18);border-radius:99px;color:#e8efe9;text-decoration:none;font-size:12.5px}
+.social a:active{transform:scale(.98)}
+.social svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
 /* fab */
 .fab{position:fixed;inset-inline-end:14px;bottom:16px;z-index:45;width:52px;height:52px;border-radius:99px;background:#1faa59;display:grid;place-items:center;box-shadow:0 8px 24px rgba(31,170,89,.4)}
@@ -195,14 +198,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chips{contain:inline-size;overflow-y:hidden;max-width:100%}
 html{overflow-x:hidden}
 
-/* category bar under the header */
-.chips-bar{background:rgba(255,250,241,.97);border-bottom:1px solid var(--line)}
-.chips-bar .chips{padding:7px 0 8px;margin:0}
-#catalog{scroll-margin-top:112px}
+/* category chips inside the catalogue */
+#catalog .chips{padding:2px 0 14px;margin:0}
+#catalog{scroll-margin-top:72px}
 .more-wrap{display:flex;justify-content:center;margin:20px 0 6px}
 .more{border:1px solid var(--green);background:#fff;color:var(--green);border-radius:99px;padding:11px 24px;font-size:14px;font-weight:600;box-shadow:var(--shadow)}
 .more:active{transform:scale(.98)}
-@media(min-width:768px){.chips-bar .chips{padding:9px 0 10px}}
+@media(min-width:768px){#catalog .chips{padding:4px 0 16px}}
 .citem-txt{min-width:0;flex:1}
 .qty{display:flex;align-items:center;gap:6px;margin-inline-start:auto}
 .qty button{width:28px;height:28px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:15px;line-height:1;display:grid;place-items:center;color:var(--green)}
@@ -237,11 +239,6 @@ html{overflow-x:hidden}
       <button class="clear-q" id="clearQ" aria-label="مسح البحث" hidden>×</button>
     </div>
   </div>
-  <div class="chips-bar">
-    <div class="wrap">
-      <nav class="chips" id="chips" aria-label="أقسام المنتجات"></nav>
-    </div>
-  </div>
 </header>
 
 <main id="top">
@@ -265,22 +262,13 @@ html{overflow-x:hidden}
     </div>
   </section>
 
-  <section class="sec" id="ready">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>بوكسات جاهزة</h2>
-        <p>بوكسات متجهزة بالفعل، ومحتوى كل بوكس مكتوب على الكارت.</p>
-      </div>
-      <div class="grid" id="readyGrid"></div>
-    </div>
-  </section>
-
   <section class="sec" id="catalog">
     <div class="wrap">
       <div class="sec-head">
         <h2 id="catTitle">كل المنتجات</h2>
         <p id="countLine"></p>
       </div>
+      <nav class="chips" id="chips" aria-label="أقسام المنتجات"></nav>
       <div class="grid" id="grid"></div>
       <div class="more-wrap"><button class="more" id="moreBtn" type="button" hidden>شوف المزيد</button></div>
       <div class="empty" id="empty" hidden>
@@ -301,11 +289,21 @@ html{overflow-x:hidden}
     </div>
   </section>
 
+  <section class="sec" id="ready">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>بوكسات جاهزة</h2>
+        <p>بوكسات متجهزة بالفعل، ومحتوى كل بوكس مكتوب على الكارت.</p>
+      </div>
+      <div class="grid" id="readyGrid"></div>
+    </div>
+  </section>
+
   <section class="band">
     <div class="wrap band-in">
       <h2>مش لاقي اللي بتدور عليه؟</h2>
       <p>ابعتلنا على واتساب ووصفلنا الهدية، وهنقولك المتاح والسعر.</p>
-      <a class="btn solid" href="https://wa.me/201146235782" target="_blank" rel="noopener" dir="ltr">01146235782</a>
+      <a class="btn solid" href="https://wa.me/201146235782" target="_blank" rel="noopener">كلمنا على واتساب</a>
     </div>
   </section>
 </main>
@@ -315,7 +313,16 @@ html{overflow-x:hidden}
     <p class="foot-brand">Roro Hand made</p>
     <p>هدايا مخصّصة بالاسم والصورة · الفيوم</p>
     <p class="foot-note">الأسعار والتفاصيل النهائية بتتأكد على واتساب قبل تنفيذ أي طلب.</p>
-    <p class="foot-wa"><a href="https://wa.me/201146235782" target="_blank" rel="noopener" dir="ltr">01146235782</a></p>
+    <div class="social">
+      <a href="https://wa.me/201146235782" target="_blank" rel="noopener" aria-label="واتساب">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"/><path d="M8.6 8.9c0 3 2.5 5.5 5.5 5.5.6 0 1.2-.5 1.2-1.1 0-.3-.2-.5-.5-.6l-1.3-.5c-.3-.1-.5 0-.7.2l-.4.5a5.3 5.3 0 0 1-2.2-2.2l.5-.4c.2-.2.3-.4.2-.7l-.5-1.3c-.1-.3-.3-.5-.6-.5-.6 0-1.2.5-1.2 1.1Z"/></svg>
+        <span>واتساب</span>
+      </a>
+      <a href="https://www.instagram.com/roro_.handmade" target="_blank" rel="noopener" aria-label="انستجرام">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.9v.01"/></svg>
+        <span>انستجرام</span>
+      </a>
+    </div>
   </div>
 </footer>
 
@@ -359,7 +366,7 @@ html{overflow-x:hidden}
   </article>
 </div>
 
-<noscript><p class="wrap" style="padding:20px 16px">الموقع محتاج جافاسكريبت عشان يعرض المنتجات. تقدر تتواصل معانا على واتساب: <a href="https://wa.me/201146235782">01146235782</a></p></noscript>
+<noscript><p class="wrap" style="padding:20px 16px">الموقع محتاج جافاسكريبت عشان يعرض المنتجات. تقدر تتواصل معانا على واتساب: <a href="https://wa.me/201146235782">واتساب</a></p></noscript>
 <script src="assets1.js"></script><script src="assets2.js"></script><script src="assets3.js"></script><script src="assets4.js"></script><script src="assets5.js"></script><script src="assets6.js"></script><script src="assets7.js"></script>
 <script>(function(){var D=window.__IMGDATA||{};
 function key(v){if(!v)return null;var s=String(v);if(s.indexOf('data:')===0)return null;var m=s.match(/(img\/[^?#"']+\.webp|media\/[^?#"']+-poster\.jpg)/);return m?m[1]:null;}
@@ -515,7 +522,7 @@ const PRODUCTS = PRODUCTS_ALL.filter(function(p){return !p.hidden;});
   function scrollToCatalog() {
     var c = $('#catalog');
     if (!c) return;
-    var y = c.getBoundingClientRect().top + window.scrollY - 106;
+    var y = c.getBoundingClientRect().top + window.scrollY - 72;
     window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
   }
   function render(reset) {
