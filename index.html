@@ -544,6 +544,8 @@ const PRODUCTS = PRODUCTS_ALL.filter(function(p){return !p.hidden;});
   }, { passive: true });
   window.addEventListener('resize', syncBar);
   window.addEventListener('load', syncBar);
+  window.addEventListener('pageshow', syncBar);
+  setTimeout(syncBar, 400);
   syncBar();
 
   function scrollToCatalog() {
