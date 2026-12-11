@@ -338,6 +338,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 <noscript><p class="wrap" style="padding:20px 16px">الموقع محتاج جافاسكريبت عشان يعرض المنتجات. تقدر تتواصل معانا على واتساب: <a href="https://wa.me/201146235782">01146235782</a></p></noscript>
 <script src="assets1.js"></script><script src="assets2.js"></script><script src="assets3.js"></script><script src="assets4.js"></script><script src="assets5.js"></script><script src="assets6.js"></script><script src="assets7.js"></script>
 <script>(function(){var D=window.__IMGDATA||{};
+function key(v){if(!v)return null;var s=String(v);if(s.indexOf('data:')===0)return null;var m=s.match(/(img\/[^?#"']+\.webp|media\/[^?#"']+-poster\.jpg)/);return m?m[1]:null;}
+function fix(n){if(!n||n.nodeType!==1)return;var t=n.tagName;
+ if(t==='IMG'){var k=key(n.getAttribute('src'));if(k&&D[k])n.setAttribute('src',D[k]);}
+ else if(t==='VIDEO'){var p=key(n.getAttribute('poster'));if(p&&D[p])n.setAttribute('poster',D[p]);var v=key(n.getAttribute('src'));if(v&&D[v])n.setAttribute('src',D[v]);}}
+function scan(r){if(!r)return;fix(r);if(r.querySelectorAll){var a=r.querySelectorAll('img,video');for(var i=0;i<a.length;i++)fix(a[i]);}}
+try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='attributes')fix(m.target);else for(var j=0;j<m.addedNodes.length;j++)scan(m.addedNodes[j]);}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','poster']});}catch(e){}
+document.addEventListener('DOMContentLoaded',function(){scan(document.body);setTimeout(function(){scan(document.body);},300);});
+window.addEventListener('load',function(){scan(document.body);});})();</script>
 function wrap(proto,prop){var d=Object.getOwnPropertyDescriptor(proto,prop);if(!d||!d.set)return;
 Object.defineProperty(proto,prop,{configurable:true,get:d.get,set:function(v){if(D[v])v=D[v];d.set.call(this,v);}});}
 wrap(HTMLImageElement.prototype,'src');wrap(HTMLVideoElement.prototype,'src');wrap(HTMLVideoElement.prototype,'poster');})();</script>
