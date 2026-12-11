@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار جودة الفيديو</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;padding:18px;background:#fffaf1;color:#0d2b22;text-align:center}
+h1{font-size:19px;margin:6px 0 4px}
+p{font-size:13.5px;color:#5a6b62;margin:6px 0 14px}
+button{font-size:16px;padding:12px 22px;border-radius:99px;border:0;background:#0d2b22;color:#fff;font-weight:600}
+video{width:100%;max-width:340px;border-radius:14px;display:block;margin:16px auto 0;background:#000}
+</style>
+</head>
+<body>
+<h1>اختبار: فيديو بالجودة الأصلية</h1>
+<p id="st">لسه محمّلش حاجة. دوس تشغيل.</p>
+<button id="go" type="button">شغّل الفيديو</button>
+<div id="box"></div>
+<script>
+var N=7, PREFIX="vt/mm", parts=[], done=0;
+document.getElementById("go").onclick=function(){
+  var st=document.getElementById("st"); st.textContent="بيحمّل..."; var t0=Date.now();
+  for(var i=1;i<=N;i++)(function(i){
+    fetch(PREFIX+i+".b64").then(function(r){return r.text();}).then(function(t){
+      parts[i-1]=t; done++; st.textContent="حمّل "+done+" من "+N;
+      if(done===N){
+        var b64=parts.join("").replace(/\s/g,""), s=atob(b64), n=s.length, a=new Uint8Array(n);
+        for(var j=0;j<n;j++) a[j]=s.charCodeAt(j);
+        var url=URL.createObjectURL(new Blob([a],{type:"video/mp4"}));
+        var v=document.createElement("video");
+        v.controls=true; v.autoplay=true; v.muted=true; v.playsInline=true; v.src=url;
+        document.getElementById("box").appendChild(v);
+        st.textContent="اتحمّل في "+Math.round((Date.now()-t0)/100)/10+" ثانية - "+(a.length/1048576).toFixed(2)+" ميجا من "+N+" أجزاء";
+      }
+    });
+  })(i);
+};
+</script>
+</body>
+</html>
