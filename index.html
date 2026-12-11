@@ -353,9 +353,7 @@ function scan(r){if(!r)return;fix(r);if(r.querySelectorAll){var a=r.querySelecto
 try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='attributes')fix(m.target);else for(var j=0;j<m.addedNodes.length;j++)scan(m.addedNodes[j]);}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','poster']});}catch(e){}
 document.addEventListener('DOMContentLoaded',function(){scan(document.body);setTimeout(function(){scan(document.body);},300);});
 window.addEventListener('load',function(){scan(document.body);});})();</script>
-function wrap(proto,prop){var d=Object.getOwnPropertyDescriptor(proto,prop);if(!d||!d.set)return;
-Object.defineProperty(proto,prop,{configurable:true,get:d.get,set:function(v){if(D[v])v=D[v];d.set.call(this,v);}});}
-wrap(HTMLImageElement.prototype,'src');wrap(HTMLVideoElement.prototype,'src');wrap(HTMLVideoElement.prototype,'poster');})();</script>
+
 <script>
 /* Roro Hand made - بيانات المنتجات */
 const WA_NUMBER = "201146235782";
