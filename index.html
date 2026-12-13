@@ -284,6 +284,13 @@ html{overflow-x:hidden;overflow-x:clip}
 .rr-cta{display:inline-block;margin-top:24px;padding:12px 22px;background:var(--rr-green);color:#fff;border-radius:8px;text-decoration:none;font-weight:700}
 .rr-cta:focus-visible{outline:3px solid #7bc4a6;outline-offset:3px}
 
+/* ---------- آراء العملاء (بيتولد من مجلد img/reviews، ومخفي لو فاضي) ---------- */
+.reviews-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:720px){.reviews-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+.review{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.review img{width:100%;height:auto;display:block}
+.review figcaption{font-size:11.5px;color:var(--muted);padding:8px 10px}
+
 </style>
 <script src="fonts.js"></script>
 <script type="application/ld+json">
@@ -1389,12 +1396,19 @@ html{overflow-x:hidden;overflow-x:clip}
   </section>
 
   <!-- ============ قسم: عن المحل (من ملف المستخدم 14 ديسمبر) ============ -->
-  <section class="rr-section" id="about" aria-labelledby="about-title" hidden>
+  <section class="rr-section" id="about" aria-labelledby="about-title">
     <h2 id="about-title">عن Roro Hand made</h2>
 
     <div class="rr-about">
       <div>
-        <!-- بانتظار جملتين عن المحل بصوت يوسف -->
+        <p>
+          [اكتبي هنا 2–3 جمل بصوتك: مين بيشتغل، من إمتى بدأتوا، وإيه اللي بيميّز شغلكم.
+          مثال: "كل هدية بنجهزها بإيدينا من أول الحفر لحد التغليف، وبنراجع الاسم والصورة معاكم قبل التنفيذ."]
+        </p>
+        <p class="rr-policy">
+          <b>مهم قبل ما تطلب:</b> المنتجات المحفور عليها اسم أو صورة بتتعمل مخصوص لحضرتك،
+          فـ [اكتب سياستك: مثلاً "مفيش استرجاع بعد الحفر، لكن بنراجع معاك التصميم قبل التنفيذ"].
+        </p>
         <!-- <img src="img/about-photo.webp" alt="تحضير هدية مخصصة بحفر الاسم في ورشة Roro Hand made" loading="lazy" width="800" height="600"> -->
       </div>
     </div>
@@ -1410,6 +1424,16 @@ html{overflow-x:hidden;overflow-x:clip}
     </div>
   </section>
 
+
+  <!-- REVIEWS-START -->
+  <section class="rr-section" id="reviews" aria-labelledby="rev-title" hidden>
+    <h2 id="rev-title">آراء العملاء</h2>
+    <p class="rr-lead">رسايل من عملاء استلموا طلباتهم.</p>
+    <div class="reviews-grid">
+      <!-- مفيش صور في img/reviews لحد دلوقتي، فالقسم مخفي -->
+    </div>
+  </section>
+  <!-- REVIEWS-END -->
 
   <!-- ============ قسم: كيف تطلب (من ملف المستخدم 14 ديسمبر) ============ -->
   <section class="rr-section" id="how-to-order" aria-labelledby="how-title">
@@ -1438,19 +1462,19 @@ html{overflow-x:hidden;overflow-x:clip}
       <li>
         <div>
           <strong>الدفع وبداية التنفيذ</strong>
-          <!-- بانتظار بيانات طريقة الدفع والعربون من يوسف -->
+          <span>[اكتب طريقة الدفع: مثلاً عربون كذا% بفودافون كاش / انستا باي]</span>
         </div>
       </li>
       <li>
         <div>
           <strong>التسليم</strong>
-          <!-- بانتظار بيانات المحافظات وتكلفة الشحن أو مكان الاستلام -->
+          <span>[اكتب: التوصيل لأنهي محافظات + تكلفة الشحن، أو الاستلام من فين]</span>
         </div>
       </li>
     </ol>
 
     <div class="rr-facts">
-      <!-- بانتظار مدة التحضير -->
+      <p><b>مدة التحضير:</b> [مثلاً من 3 لـ 5 أيام حسب المنتج]</p>
       <p><b>لو محتاجه في معاد معين:</b> قولنا التاريخ في أول رسالة ونقولك لو ينفع.</p>
     </div>
 
