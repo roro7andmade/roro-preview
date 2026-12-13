@@ -262,8 +262,41 @@ html{overflow-x:hidden;overflow-x:clip}
 .qty span{min-width:18px;text-align:center;font-size:13.5px;font-weight:700}
 .citem .rm{margin-inline-start:8px}
 
+/* ---------- كيف تطلب + عن المحل (من ملف المستخدم، 14 ديسمبر 2026) ---------- */
+.rr-section{--rr-green:#0d2b22;--rr-ink:#1b1b18;--rr-muted:#5d6660;--rr-line:#d9dfdb;--rr-bg:#f7f9f7;max-width:960px;margin:0 auto;padding:56px 20px;color:var(--rr-ink);line-height:1.8}
+.rr-section h2{margin:0 0 8px;font-size:clamp(1.5rem,4vw,2rem);color:var(--rr-green)}
+.rr-lead{margin:0 0 28px;color:var(--rr-muted);max-width:60ch}
+.rr-steps{list-style:none;margin:0;padding:0;counter-reset:step;display:grid;gap:14px}
+.rr-steps li{counter-increment:step;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:16px;background:var(--rr-bg);border:1px solid var(--rr-line);border-radius:10px}
+.rr-steps li::before{content:counter(step);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--rr-green);color:#fff;font-weight:700}
+.rr-steps strong{display:block;color:var(--rr-green)}
+.rr-steps span{color:var(--rr-muted)}
+.rr-facts{margin:24px 0 0;padding:16px 18px;border-inline-start:4px solid var(--rr-green);background:var(--rr-bg);border-radius:6px}
+.rr-facts p{margin:0 0 6px}
+.rr-facts p:last-child{margin:0}
+.rr-about{display:grid;gap:24px}
+@media (min-width:720px){.rr-about.has-photo{grid-template-columns:1fr 1fr;align-items:center}}
+.rr-about img{width:100%;height:auto;border-radius:10px;display:block}
+.rr-policy{margin-top:20px;font-size:.95rem;color:var(--rr-muted)}
+.rr-cta{display:inline-block;margin-top:24px;padding:12px 22px;background:var(--rr-green);color:#fff;border-radius:8px;text-decoration:none;font-weight:700}
+.rr-cta:focus-visible{outline:3px solid #7bc4a6;outline-offset:3px}
+
 </style>
 <script src="fonts.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Roro Hand made",
+  "description": "هدايا مخصّصة بالاسم والصورة: بوكسات جاهزة، محافظ بحفر الاسم، مجات، براويز، بوكيهات.",
+  "url": "https://roro7andmade.github.io/",
+  "image": "https://roro7andmade.github.io/img/40-hero.webp",
+  "telephone": "+201146235782",
+  "sameAs": ["https://www.instagram.com/roro_.handmade"],
+  "areaServed": "EG",
+  "knowsLanguage": "ar"
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#catalog">تخطَّ للأقسام</a>
@@ -354,6 +387,18 @@ html{overflow-x:hidden;overflow-x:clip}
     </div>
   </section>
 
+  <!-- ============ قسم: عن المحل (من ملف المستخدم 14 ديسمبر) ============ -->
+  <section class="rr-section" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">عن Roro Hand made</h2>
+
+    <div class="rr-about">
+      <div>
+        <!-- بانتظار جملتين عن المحل بصوت يوسف -->
+        <!-- <img src="img/about-photo.webp" alt="تحضير هدية مخصصة بحفر الاسم في ورشة Roro Hand made" loading="lazy" width="800" height="600"> -->
+      </div>
+    </div>
+  </section>
+
   <section class="sec alt" id="videos">
     <div class="wrap">
       <div class="sec-head">
@@ -364,6 +409,52 @@ html{overflow-x:hidden;overflow-x:clip}
     </div>
   </section>
 
+
+  <!-- ============ قسم: كيف تطلب (من ملف المستخدم 14 ديسمبر) ============ -->
+  <section class="rr-section" id="how-to-order" aria-labelledby="how-title">
+    <h2 id="how-title">كيف تطلب</h2>
+    <p class="rr-lead">الطلب كله على واتساب، من أول اختيار المنتج لحد التسليم.</p>
+
+    <ol class="rr-steps">
+      <li>
+        <div>
+          <strong>اختار المنتج</strong>
+          <span>اتفرج على الأعمال وحدد اللي عجبك، أو ضيفه لسلة الطلب.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>ابعتلنا التفاصيل على واتساب</strong>
+          <span>الاسم اللي هيتكتب، والصورة لو المنتج بصورة، وأي طلب خاص.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>نأكدلك السعر والمدة</strong>
+          <span>بنرد بالسعر النهائي ومدة التحضير قبل ما نبدأ أي شغل.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>الدفع وبداية التنفيذ</strong>
+          <!-- بانتظار بيانات طريقة الدفع والعربون من يوسف -->
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>التسليم</strong>
+          <!-- بانتظار بيانات المحافظات وتكلفة الشحن أو مكان الاستلام -->
+        </div>
+      </li>
+    </ol>
+
+    <div class="rr-facts">
+      <!-- بانتظار مدة التحضير -->
+      <p><b>لو محتاجه في معاد معين:</b> قولنا التاريخ في أول رسالة ونقولك لو ينفع.</p>
+    </div>
+
+    <a class="rr-cta" href="https://wa.me/201146235782?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%87%D8%AF%D9%8A%D8%A9">ابدأ طلبك على واتساب</a>
+  </section>
 
   <section class="band" id="contact">
     <div class="wrap band-in">
@@ -904,57 +995,6 @@ const PRODUCTS = PRODUCTS_ALL.filter(function(p){return !p.hidden;});
   });
 })();
 
-</script>
-<script data-goatcounter="https://roro7andmade.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
-<script>
-/* GoatCounter events: whatsapp-order + product-open-<id> */
-(function () {
-  function gc(path, title) {
-    var tries = 0;
-    (function go() {
-      if (window.goatcounter && window.goatcounter.count) {
-        window.goatcounter.count({ path: path, title: title || undefined, event: true });
-        return;
-      }
-      if (tries++ < 50) setTimeout(go, 100);
-    })();
-  }
-  function productId(name) {
-    try {
-      for (var i = 0; i < PRODUCTS.length; i++) {
-        if (PRODUCTS[i].name === name) return PRODUCTS[i].id;
-      }
-    } catch (e) {}
-    return "";
-  }
-  document.addEventListener("click", function (e) {
-    var t = e.target;
-    if (!t || !t.closest) return;
-    var a = t.closest('a[href*="wa.me"], a[href*="whatsapp"]');
-    if (a) {
-      var title = "";
-      if (a.id === "cartSend") title = "cart-order";
-      else if (a.id === "sheetWa") {
-        var sn = document.getElementById("sheetName");
-        title = sn ? sn.textContent.trim() : "";
-      } else {
-        var card = a.closest(".card");
-        var h3 = card ? card.querySelector("h3") : null;
-        title = h3 ? h3.textContent.trim() : (a.getAttribute("aria-label") || a.textContent || "").trim();
-      }
-      gc("whatsapp-order", title);
-      return;
-    }
-    var opener = t.closest(".card-media, .card .btn.line");
-    if (!opener) return;
-    var card2 = opener.closest(".card");
-    var h3b = card2 ? card2.querySelector("h3") : null;
-    var nm = h3b ? h3b.textContent.trim() : "";
-    var pid = nm ? productId(nm) : "";
-    gc("product-open-" + (pid || "unknown"), nm || undefined);
-  }, true);
-})();
 </script>
 </body>
 </html>
