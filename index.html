@@ -285,11 +285,11 @@ html{overflow-x:hidden;overflow-x:clip}
 .rr-cta:focus-visible{outline:3px solid #7bc4a6;outline-offset:3px}
 
 /* ---------- آراء العملاء (بيتولد من مجلد img/reviews، ومخفي لو فاضي) ---------- */
-.reviews-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media (min-width:720px){.reviews-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
-.review{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.reviews-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
+@media (min-width:720px){.reviews-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+@media (min-width:1000px){.reviews-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.review{margin:0;background:#fff;border:1px solid #d9dfdb;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(13,43,34,.05)}
 .review img{width:100%;height:auto;display:block}
-.review figcaption{font-size:11.5px;color:var(--muted);padding:8px 10px}
 
 /* عشان عناوين الأقسام متختبيش تحت الهيدر الثابت لما حد يضغط لينك جوّا الصفحة */
 section[id],.rr-section{scroll-margin-top:118px}
@@ -1429,11 +1429,19 @@ section[id],.rr-section{scroll-margin-top:118px}
 
 
   <!-- REVIEWS-START -->
-  <section class="rr-section" id="reviews" aria-labelledby="rev-title" hidden>
+  <section class="rr-section" id="reviews" aria-labelledby="rev-title">
     <h2 id="rev-title">آراء العملاء</h2>
     <p class="rr-lead">رسايل من عملاء استلموا طلباتهم.</p>
     <div class="reviews-grid">
-      <!-- مفيش صور في img/reviews لحد دلوقتي، فالقسم مخفي -->
+      <figure class="review">
+        <img data-rev="1" src="img/reviews/review-prayer-set.webp" alt="سكرين شوت من رسالة عميل على واتساب بيشكر على طقم سجادة صلاة ومسبحة" width="720" height="820" loading="lazy" decoding="async">
+      </figure>
+      <figure class="review">
+        <img data-rev="2" src="img/reviews/review-photo-bouquet.webp" alt="سكرين شوت من رسالة عميلة على واتساب مع صورة بوكيه ورد مغلّف بصور فوتوغرافية" width="720" height="754" loading="lazy" decoding="async">
+      </figure>
+      <figure class="review">
+        <img data-rev="3" src="img/reviews/review-frame-thanks.webp" alt="سكرين شوت من رسالة شكر طويلة من عميلة بعد استلام تابلوه صور" width="720" height="670" loading="lazy" decoding="async">
+      </figure>
     </div>
   </section>
   <!-- REVIEWS-END -->
@@ -2038,5 +2046,6 @@ const PRODUCTS = PRODUCTS_ALL.filter(function(p){return !p.hidden;});
 })();
 
 </script>
+<script src="reviews.js" defer></script>
 </body>
-                </html>
+  </html>
